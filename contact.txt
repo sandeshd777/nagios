@@ -1,0 +1,22 @@
+define contactgroup{
+        contactgroup_name       appadmin
+        alias                   Application Administrators
+        members                 system, gopal
+        }
+define contact {
+        contact_name                            <name of contact person>
+        alias                                   <alias as a full name>
+        email                                   email adddress
+        service_notification_period             24x7
+        service_notification_options            w,u,c,r,f,s
+        service_notification_commands           notify-service-by-email
+        host_notification_period                24x7
+        host_notification_options               d,u,r,f,s
+        host_notification_commands              notify-host-by-email
+}
+
+define contactgroup{
+        contactgroup_name       appadmin
+        host_notification_options               d,u,r,f,s
+        host_notification_commands              notify-host-by-email
+}
